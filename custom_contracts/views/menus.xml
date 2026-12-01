@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_solfix_contract_sale"
+              name="Contratos"
+              parent="sale.sale_order_menu"
+              action="solfix_contract_action"
+              sequence="25"/>
+    <menuitem id="menu_solfix_contract_account"
+              name="Contratos"
+              parent="account.menu_finance_receivables"
+              action="solfix_contract_action"
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_solfix_contract" model="ir.ui.view">
+        <field name="name">sale.order.form.solfix.contract</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_solfix_contracts" type="object" class="oe_stat_button"
+                        icon="description" invisible="not solfix_contract_count">
+                    <field name="solfix_contract_count" widget="statinfo" string="Contratos"/>
+                </button>
+            </div>
+            <group name="sale_header" position="after">
+                <group name="solfix_contract" string="Contrato" invisible="not solfix_has_contract_lines">
+                    <group>
+                        <field name="solfix_contract_type" readonly="state == 'sale'"/>
+                        <field name="solfix_contract_months" readonly="state == 'sale'"/>
+                    </group>
+                    <group>
+                        <field name="solfix_contract_periodicity" readonly="state == 'sale'"/>
+                    </group>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
