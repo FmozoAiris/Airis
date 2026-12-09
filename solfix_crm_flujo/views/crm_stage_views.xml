@@ -10,9 +10,10 @@
                 <field name="responsible_group_id" options="{'no_create': True}"/>
                 <field name="require_activities_done"/>
                 <field name="require_attachment"/>
-                <field name="entry_activity_type_id" options="{'no_create': True}"/>
+                <field name="require_replanteo"/>
+                <field name="entry_activity_type_ids" widget="many2many_tags" options="{'no_create': True}"/>
                 <field name="entry_activity_user_id" options="{'no_create': True}"
-                       invisible="not entry_activity_type_id"/>
+                       invisible="not entry_activity_type_ids"/>
             </field>
         </field>
     </record>
@@ -27,6 +28,8 @@
                 <field name="responsible_group_id" optional="show"/>
                 <field name="require_activities_done" optional="hide"/>
                 <field name="require_attachment" optional="hide"/>
+                <field name="require_replanteo" optional="hide"/>
+                <field name="entry_activity_type_ids" widget="many2many_tags" optional="hide"/>
             </field>
         </field>
     </record>

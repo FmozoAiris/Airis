@@ -44,21 +44,44 @@
             </xpath>
 
             <xpath expr="//field[@name='tag_ids']" position="before">
-                <field name="business_line_id" options="{'no_create': True}"/>
-                <field name="typology_ids" widget="many2many_tags"
-                       options="{'color_field': 'color', 'no_create': True}"/>
+                <field name="x_linea_negocio"/>
+                <field name="x_linea"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="string">Producto</attribute>
             </xpath>
 
             <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="x_replanteo_nombre" invisible="1"/>
+                <field name="x_replanteo" filename="x_replanteo_nombre" invisible="type == 'lead'"/>
+                <field name="x_estado_comercial" invisible="won_status != 'won'"/>
                 <field name="rejection_cause"
                        invisible="type == 'lead' or not is_review_stage or not can_act_on_stage"
                        placeholder="Escriba la causa por la que no se aprueba la documentación"/>
                 <field name="last_rejection" invisible="not last_rejection"/>
-                <field name="doc_approved_1" invisible="type == 'lead'"/>
-                <field name="doc_approved_2" invisible="type == 'lead'"/>
             </xpath>
 
             <xpath expr="//notebook" position="inside">
+                <page string="Contrato e instalación" name="solfix_contract" invisible="type == 'lead'">
+                    <group>
+                        <group string="Contrato">
+                            <field name="x_num_contrato"/>
+                            <field name="x_expediente"/>
+                            <field name="x_fecha_contrato"/>
+                            <field name="x_meses"
+                                   invisible="x_linea not in ('arrendamiento', 'mantenimiento', 'renting')"/>
+                            <field name="x_cuota_mes"
+                                   invisible="x_linea not in ('arrendamiento', 'mantenimiento', 'renting')"/>
+                            <field name="x_fecha_fin" invisible="not x_fecha_fin"/>
+                        </group>
+                        <group string="Instalación">
+                            <field name="x_fecha_sol_inst"/>
+                            <field name="x_fecha_inst_prev"/>
+                            <field name="x_fecha_instalado"/>
+                            <field name="x_grupo_whatsapp"/>
+                        </group>
+                    </group>
+                </page>
                 <page string="Registro del flujo" name="solfix_flow_log" invisible="type == 'lead'">
                     <field name="flow_log_ids" nolabel="1">
                         <list create="false" delete="false" edit="false"
@@ -74,6 +97,37 @@
                     </field>
                 </page>
             </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_oppor_solfix_flujo" model="ir.ui.view">
+        <field name="name">crm.lead.list.opportunity.solfix.flujo</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="after">
+                <field name="x_linea_negocio" optional="show"/>
+                <field name="x_linea" optional="show"/>
+                <field name="x_estado_comercial" optional="show" widget="badge"
+                       decoration-warning="x_estado_comercial in ('pendiente_instalacion', 'pendiente_facturar')"
+                       decoration-info="x_estado_comercial in ('instalado', 'facturado_sin_instalar')"
+                       decoration-primary="x_estado_comercial == 'facturado'"
+                       decoration-success="x_estado_comercial == 'pagado'"
+                       decoration-danger="x_estado_comercial in ('demo_devuelta', 'baja')"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_crm_case_opportunities_filter_solfix_flujo" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunity.solfix.flujo</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <filter name="salesperson" position="before">
+                <filter string="Línea" name="group_x_linea_negocio" context="{'group_by': 'x_linea_negocio'}"/>
+                <filter string="Tipología" name="group_x_linea" context="{'group_by': 'x_linea'}"/>
+                <filter string="Estado comercial" name="group_x_estado_comercial" context="{'group_by': 'x_estado_comercial'}"/>
+            </filter>
         </field>
     </record>
 
